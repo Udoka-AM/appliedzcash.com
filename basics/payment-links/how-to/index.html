@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="how-to" />
+    <title>How to write a payment link on your server | Applied Zcash</title>
+    <meta name="description" content="Write a ZIP 321 payment link with the Python standard library. Write the amount as decimal text, the memo in base64url and the label with percent escapes. Check the link against the demo." />
+    <link rel="canonical" href="https://appliedzcash.com/basics/payment-links/how-to/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Applied Zcash" />
+    <meta property="og:title" content="How to write a ZIP 321 payment link on your server" />
+    <meta property="og:description" content="Write a ZIP 321 payment link with the Python standard library. Write the amount as decimal text, the memo in base64url and the label with percent escapes. Check the link against the demo." />
+    <meta property="og:url" content="https://appliedzcash.com/basics/payment-links/how-to/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://appliedzcash.com/images/og/payment-links-how-to.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Payment links how-to. Applied Zcash." />
+    <meta name="twitter:image:alt" content="Payment links how-to. Applied Zcash." />
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to write a payment link on your server", "description": "Write a ZIP 321 payment link with the Python standard library. Write the amount as decimal text, the memo in base64url and the label with percent escapes. Check the link against the demo.", "url": "https://appliedzcash.com/basics/payment-links/how-to/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/payment-links-how-to.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "dateModified": "2026-12-13"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Payment links", "item": "https://appliedzcash.com/basics/payment-links/"}, {"@type": "ListItem", "position": 3, "name": "How-to", "item": "https://appliedzcash.com/basics/payment-links/how-to/"}]}</script>
+    <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <script type="module" src="../../../scripts/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="site-name" href="../../../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75" /><circle cx="15.25" cy="15.25" r="2.75" /></svg>Applied Zcash</a>
+      <nav><a href="../../../basics/">Basics</a> <a href="../../../patterns/">Patterns</a> <a href="../../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
+    </header>
+    <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../../">Basics</a> / <a href="../">Payment links</a> / <span aria-current="page">How-to</span>
+      </nav>
+      <nav class="topic-tabs" aria-label="Payment links pages">
+        <a href="../">Explanation</a>
+        <a href="../tutorial/">Tutorial</a>
+        <a href="./" aria-current="page">How-to</a>
+        <a href="../reference/">Reference</a>
+      </nav>
+      <p class="kicker">How-to</p>
+      <h1>How to write a payment link on your server</h1>
+      <p class="checked">Last checked: <time datetime="2026-12-13">13 December 2026</time>, with Python 3.13.</p>
+      <p class="lede">Write a ZIP 321 payment link with the Python standard library. Then check it against the demo.</p>
+
+      <h2 id="requirements">What you need</h2>
+      <ul>
+        <li>Python 3. The code uses only the standard library.</li>
+        <li>A shielded address for the order. See <a href="../../address-per-customer/">Address per customer</a>.</li>
+        <li>The amount in ZEC and the order number.</li>
+      </ul>
+      <p>The format of each parameter is in the <a href="../reference/#format">reference</a>.</p>
+
+      <h2 id="write">1. Write the link</h2>
+      <p>
+        Put this code in a file with the name <code>payment_link.py</code>. The function refuses an amount that is not a plain
+        decimal with 8 decimal places or fewer. It also refuses an amount above 21,000,000 ZEC and a memo of more than
+        512 bytes. The demo refuses the same values. The address in the last lines is address 0 of the demo shop.
+      </p>
+      <pre><code>import base64
+import re
+from decimal import Decimal
+from urllib.parse import quote
+
+def payment_link(address, amount, memo="", label="", message=""):
+    if not re.fullmatch(r"[0-9]+(\.[0-9]{0,8})?", amount):
+        raise ValueError("Use an amount in ZEC with 8 decimal places or fewer.")
+    value = Decimal(amount)
+    if value &gt; 21_000_000:
+        raise ValueError("The amount is more than the supply of ZEC.")
+    params = [("amount", format(value.normalize(), "f"))]
+    if memo:
+        data = memo.encode("utf-8")
+        if len(data) &gt; 512:
+            raise ValueError(f"The memo is {len(data)} bytes. The limit is 512 bytes.")
+        params.append(("memo", base64.urlsafe_b64encode(data).rstrip(b"=").decode()))
+    if label:
+        params.append(("label", quote(label, safe="")))
+    if message:
+        params.append(("message", quote(message, safe="")))
+    return f"zcash:{address}?" + "&amp;".join(f"{k}={v}" for k, v in params)
+
+if __name__ == "__main__":
+    shop = "utest1qzf74qz7g56frxcxlttm475jdqd3wrtzy042kc33myjnhhhzr0mxty70tkzcqfzsfqz0cva4czqy6jz2xvj4y2xjsrwekpg8r5d6xqua"
+    print(payment_link(shop, "0.25", "Order 1042", "Demo shop", "Two coffees"))</code></pre>
+      <p>Run the file:</p>
+      <pre><code>python3 payment_link.py</code></pre>
+
+      <h2 id="result">2. Check the result</h2>
+      <p>The output is one line:</p>
+      <pre><code>zcash:utest1qzf74qz7g56frxcxlttm475jdqd3wrtzy042kc33myjnhhhzr0mxty70tkzcqfzsfqz0cva4czqy6jz2xvj4y2xjsrwekpg8r5d6xqua?amount=0.25&amp;memo=T3JkZXIgMTA0Mg&amp;label=Demo%20shop&amp;message=Two%20coffees</code></pre>
+      <p>
+        Open the demo in the <a href="../tutorial/">tutorial</a>. With its first values, the demo shows the same URI.
+      </p>
+
+      <h2 id="escapes">3. Check a label with symbols</h2>
+      <p>Change the label in the last line to <code>"Demo shop &amp; café"</code> and run the file again.</p>
+      <p class="step-result">
+        <strong>Result:</strong> The label in the URI is <code>Demo%20shop%20%26%20caf%C3%A9</code>. The demo shows the
+        same label for the same text.
+      </p>
+
+      <h2 id="show">4. Show the link</h2>
+      <p>
+        Put the URI in an <code>a</code> element and in a QR code on the checkout page. Show it only on pages that you
+        control. Then find the payment with the viewing key of the shop: see
+        <a href="../../watch-only-keys/">Watch-only keys</a>.
+      </p>
+      <a class="next-step" href="../reference/">
+        <span class="next-step-label">Next step: Reference</span>
+        <strong>Payment links reference</strong>
+        <span>The URI format, many payments and the limits.</span>
+      </a>
+      <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/basics/payment-links/how-to/index.html">Change this page on GitHub</a></p>
+    </main>
+    <footer>
+      <p>
+        Applied Zcash is a community site. Anyone can propose a pattern. The
+        <a href="https://github.com/appliedzcash/appliedzcash.com">source</a> is on GitHub.
+      </p>
+      <p class="licenses">
+        Text: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE-CC0">CC0 1.0</a>. Code: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE">0BSD</a>. The demos include
+        crates under their own licenses: <a href="../../../wasm/notices.html">notices</a>.
+      </p>
+    </footer>
+  </body>
+</html>

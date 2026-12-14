@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="explanation" />
     <title>Watch-only keys: Zcash viewing keys for servers | Applied Zcash</title>
-    <meta name="description" content="Give a Zcash server a viewing key: it sees payments and makes addresses, and the spending key stays offline. The demo derives a UFVK and a UIVK from a seed." />
+    <meta name="description" content="Give a Zcash server a viewing key. It sees payments and makes addresses. The spending key stays offline." />
     <link rel="canonical" href="https://appliedzcash.com/basics/watch-only-keys/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Applied Zcash" />
     <meta property="og:title" content="Watch-only keys: Zcash viewing keys for servers" />
-    <meta property="og:description" content="Give a Zcash server a viewing key: it sees payments and makes addresses, and the spending key stays offline. The demo derives a UFVK and a UIVK from a seed." />
+    <meta property="og:description" content="Give a Zcash server a viewing key. It sees payments and makes addresses. The spending key stays offline." />
     <meta property="og:url" content="https://appliedzcash.com/basics/watch-only-keys/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://appliedzcash.com/images/og/watch-only-keys.png" />
@@ -21,11 +22,11 @@
     <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="../../images/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Watch-only keys", "description": "Give a Zcash server a viewing key: it sees payments and makes addresses, and the spending key stays offline. The demo derives a UFVK and a UIVK from a seed.", "url": "https://appliedzcash.com/basics/watch-only-keys/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/watch-only-keys.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Watch-only keys", "description": "Give a Zcash server a viewing key. It sees payments and makes addresses. The spending key stays offline.", "url": "https://appliedzcash.com/basics/watch-only-keys/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/watch-only-keys.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Watch-only keys", "item": "https://appliedzcash.com/basics/watch-only-keys/"}]}</script>
     <link rel="preload" href="../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles/main.css" />
     <script type="module" src="../../scripts/site.js"></script>
-    <script type="module" src="../../scripts/watch-only-keys.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Go to the content</a>
@@ -34,6 +35,14 @@
       <nav><a href="../../basics/">Basics</a> <a href="../../patterns/">Patterns</a> <a href="../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
     </header>
     <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../">Basics</a> / <span aria-current="page">Watch-only keys</span>
+      </nav>
+      <nav class="topic-tabs" aria-label="Watch-only keys pages">
+        <a href="./" aria-current="page">Explanation</a>
+        <a href="tutorial/">Tutorial</a>
+        <a href="reference/">Reference</a>
+      </nav>
       <p class="kicker">Basic</p>
       <h1>Watch-only keys</h1>
       <p class="lede">
@@ -124,102 +133,18 @@
         <li>Give the OVK to a server that keeps records of the payments out of the account. The server sees the recipient, the amount and the memo.</li>
       </ol>
 
-      <h2 id="limits">Limits</h2>
+      <h2 id="other-pages">Other pages of this topic</h2>
       <ul>
-        <li>
-          <strong>All or nothing.</strong> The holder of a viewing key sees all the past and future payments of the account. To show
-          one payment only, disclose the note of that payment. For an Orchard-protocol note, give the transaction ID, the bundle,
-          the action index and the receiver of the note. Also give the ephemeral secret key <code>esk</code>. The wallet of the sender gets <code>esk</code> with its outgoing viewing key, unless it sent the payment without one.
-          The wallet of the recipient calculates <code>esk</code> from <code>rseed</code> and ρ
-          (<a href="https://zips.z.cash/zip-0212">ZIP 212</a>, <a href="https://zips.z.cash/zip-2005">ZIP 2005</a>).
-          A verifier decrypts the note with <code>esk</code> and the receiver of the note, then calculates <code>cmx</code> again.
-          See <a href="../../patterns/wallet-native-orders/#record-and-disclosure">Record and disclosure</a> in Wallet-native orders.
-          The verifier sees the receiver, the amount and the memo, and no proof of the sender.
-          For a Sapling output, <a href="https://zips.z.cash/zip-0311">ZIP 311</a> (draft) has a payment disclosure.
-          With it, the sender also proves spend authority for an input.
-        </li>
-        <li>
-          <strong>Permanent access.</strong> A key that you give out stays valid. To stop new access, move the funds to a
-          new account. The old payments stay visible with the old key.
-        </li>
-        <li>
-          <strong>Balances.</strong> A server with the UIVK sees each note in. A server with the full viewing key also sees each spend. The full viewing key is necessary for a balance.
-        </li>
-        <li>
-          <strong>Spendable balance.</strong> A balance can contain notes that a wallet cannot spend yet. The recommendation of <a href="https://zips.z.cash/zip-0315">ZIP 315</a> (draft) is 10 confirmations for an untrusted note.
-          For a trusted note, such as a note from a transaction that the wallet made, the recommendation is 3. With 25-second blocks, 10 confirmations are about 4 minutes.
-          Three confirmations are about 75 seconds. Show the spendable balance next to the balance. Thus, a person sees which funds are spendable now.
-        </li>
-        <li>
-          <strong>Wallet birthday.</strong> A server with a viewing key should also keep the birthday height of the account.
-          The birthday height is the minimum block height that a wallet scans for the account.
-          A wallet can rebuild the account with a later birthday height, for example the current height.
-          Thus, the wallet misses notes that were sent to the account before that height. The balance is too low, and can be zero.
-          Each account in the wallet library <code>zcash_client_backend</code> has a birthday height
-          (<a href="https://docs.rs/zcash_client_backend/0.25.0/zcash_client_backend/data_api/struct.AccountBirthday.html">AccountBirthday</a>).
-          An optional birthday height in a viewing key is in <a href="https://zips.z.cash/zip-0316">ZIP 316</a> (revision 2, draft).
-          Without a birthday height in the viewing key, a wallet must ask for one or scan from a conservative default.
-          Keep the birthday height with the key in each backup.
-        </li>
+        <li id="demo"><strong>Demo.</strong> The <a href="tutorial/">tutorial</a> has the demo. It derives the keys of an account from a seed.</li>
+        <li id="keys"><strong>Keys.</strong> The keys of the demo are in <a href="tutorial/#keys">the tutorial</a>.</li>
+        <li id="payments"><strong>Testnet payments.</strong> The demo lists the Testnet payments to its UIVK in <a href="tutorial/#payments">the tutorial</a>.</li>
+        <li id="limits"><strong>Limits.</strong> The <a href="reference/#limits">reference</a> has the limits: all or nothing, permanent access, balances, spendable balance and wallet birthday.</li>
       </ul>
-
-      <h2 id="demo">Demo: one seed, three keys</h2>
-      <p>
-        The demo uses the <code>orchard</code> and <code>zcash_address</code> crates, compiled to WebAssembly. It derives
-        the keys of account 0 on Testnet from the seed. It then makes address 0 two times: from the spending key, and from
-        the UIVK only. The first seed is the seed of the demo shop on the other basics pages.
-      </p>
-      <div class="notice warning">
-        <p class="notice-title">Warning</p>
-        <p>
-          Type only demo seeds here. The holder of a seed has full control of its funds. Keep real seeds in
-          a wallet.
-        </p>
-        <p>
-          The demo shop seed is public. Anyone can spend the funds sent to its addresses and read their memos. Use only
-          TAZ on Testnet. Do not send ZEC.
-        </p>
-      </div>
-
-      <div class="demo" id="keys-demo">
-        <div class="demo-head">
-          <span class="demo-label">Demo</span>
-          <p class="status" id="demo-status" role="status" data-state="loading">Wait</p>
-        </div>
-        <label for="seed-input">Seed, 32 bytes or more, hex</label>
-        <input id="seed-input" type="text" autocomplete="off" spellcheck="false" disabled />
-        <div class="actions">
-          <button type="button" id="random-button" disabled>Make a random seed</button>
-          <button type="button" id="shop-button" class="secondary" disabled>Use the demo shop seed</button>
-        </div>
-
-        <h3 id="keys">Keys</h3>
-        <dl class="values" id="key-values"></dl>
-        <p class="result" id="address-result"></p>
-
-        <h3 id="payments">Testnet payments</h3>
-        <p>
-          The list shows the payments to the UIVK above. After you connect to Testnet, the demo finds them in the last 40
-          blocks and in each new block. The scan stops while the page is hidden.
-        </p>
-        <p>
-          The full transaction of each payment is then asked from the Testnet server, and the memo is read in the demo.
-          Thus, the Testnet server learns which transactions are asked, and can guess that they pay this key.
-        </p>
-        <p>
-          The demo calculates the txid of each transaction from the server. If the txid is not the txid of the payment, the
-          demo does not show the memo. The demo calculates the txid of version 5 and version 6 transactions.
-        </p>
-        <p id="scan-summary" role="status" aria-live="polite"></p>
-        <div class="table-wrap">
-          <table class="cost-table">
-            <thead>
-              <tr><th scope="col">Block</th><th scope="col">Pool</th><th scope="col">Amount</th><th scope="col">Address</th><th scope="col">Transaction</th><th scope="col">Memo</th></tr>
-            </thead>
-            <tbody id="scan-payments"></tbody>
-          </table>
-        </div>
-      </div>
+      <a class="next-step" href="tutorial/">
+        <span class="next-step-label">Next step: Tutorial</span>
+        <strong>Derive the keys of a demo shop</strong>
+        <span>Make the UFVK and the UIVK from a seed, and the same address from each key.</span>
+      </a>
       <nav class="pager" aria-label="Pages">
         <a class="prev" href="../../basics/address-per-customer/"><span>Previous</span>Address per customer</a>
         <a class="next" href="../../basics/shop-payment/"><span>Next</span>Shop payments</a>

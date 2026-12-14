@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="tutorial" />
+    <title>Derive the keys of a demo shop | Applied Zcash</title>
+    <meta name="description" content="Derive the spending key, the UFVK and the UIVK of a Testnet account from a seed. Then make the same address from the UIVK." />
+    <link rel="canonical" href="https://appliedzcash.com/basics/watch-only-keys/tutorial/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Applied Zcash" />
+    <meta property="og:title" content="Watch-only keys tutorial: derive the keys of a demo shop" />
+    <meta property="og:description" content="Derive the spending key, the UFVK and the UIVK of a Testnet account from a seed. Then make the same address from the UIVK." />
+    <meta property="og:url" content="https://appliedzcash.com/basics/watch-only-keys/tutorial/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://appliedzcash.com/images/og/watch-only-keys-tutorial.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Watch-only keys tutorial. Applied Zcash." />
+    <meta name="twitter:image:alt" content="Watch-only keys tutorial. Applied Zcash." />
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Derive the keys of a demo shop", "description": "Derive the spending key, the UFVK and the UIVK of a Testnet account from a seed. Then make the same address from the UIVK.", "url": "https://appliedzcash.com/basics/watch-only-keys/tutorial/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/watch-only-keys-tutorial.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "dateModified": "2026-12-13"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Watch-only keys", "item": "https://appliedzcash.com/basics/watch-only-keys/"}, {"@type": "ListItem", "position": 3, "name": "Tutorial", "item": "https://appliedzcash.com/basics/watch-only-keys/tutorial/"}]}</script>
+    <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <script type="module" src="../../../scripts/site.js"></script>
+    <script type="module" src="../../../scripts/watch-only-keys.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="site-name" href="../../../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75" /><circle cx="15.25" cy="15.25" r="2.75" /></svg>Applied Zcash</a>
+      <nav><a href="../../../basics/">Basics</a> <a href="../../../patterns/">Patterns</a> <a href="../../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
+    </header>
+    <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../../">Basics</a> / <a href="../">Watch-only keys</a> / <span aria-current="page">Tutorial</span>
+      </nav>
+      <nav class="topic-tabs" aria-label="Watch-only keys pages">
+        <a href="../">Explanation</a>
+        <a href="./" aria-current="page">Tutorial</a>
+        <a href="../reference/">Reference</a>
+      </nav>
+      <p class="kicker">Tutorial</p>
+      <h1>Derive the keys of a demo shop</h1>
+      <p class="checked">Last checked: <time datetime="2026-12-13">13 December 2026</time>.</p>
+      <p class="lede">
+        In this tutorial, you derive the keys of a demo shop from its seed. Then you check that the demo makes the same
+        address from the UIVK alone as from the spending key.
+      </p>
+      <p>For the reasons that a server gets a viewing key only, read the <a href="../">explanation</a>.</p>
+
+      <h2 id="requirements">What you need</h2>
+      <p>Use a browser with JavaScript. The demo makes no transaction in these steps. You do not need a wallet or ZEC.</p>
+
+      <h2 id="demo">The demo</h2>
+      <p>
+        The demo uses the <code>orchard</code> and <code>zcash_address</code> crates, compiled to WebAssembly. It derives
+        the keys of account 0 on Testnet from the seed. It then makes address 0 two times: from the spending key, and from
+        the UIVK only. The first seed is the seed of the demo shop on the other basics pages. Do the steps below in this demo.
+      </p>
+      <div class="notice warning">
+        <p class="notice-title">Warning</p>
+        <p>
+          Type only demo seeds here. The holder of a seed has full control of its funds. Keep real seeds in
+          a wallet.
+        </p>
+        <p>
+          The demo shop seed is public. Anyone can spend the funds sent to its addresses and read their memos. Use only
+          TAZ on Testnet. Do not send ZEC.
+        </p>
+      </div>
+
+      <div class="demo" id="keys-demo">
+        <div class="demo-head">
+          <span class="demo-label">Demo</span>
+          <p class="status" id="demo-status" role="status" data-state="loading">Wait</p>
+        </div>
+        <label for="seed-input">Seed, 32 bytes or more, hex</label>
+        <input id="seed-input" type="text" autocomplete="off" spellcheck="false" disabled />
+        <div class="actions">
+          <button type="button" id="random-button" disabled>Make a random seed</button>
+          <button type="button" id="shop-button" class="secondary" disabled>Use the demo shop seed</button>
+        </div>
+
+        <h3 id="keys">Keys</h3>
+        <dl class="values" id="key-values"></dl>
+        <p class="result" id="address-result"></p>
+
+        <h3 id="payments">Testnet payments</h3>
+        <p>
+          The demo lists the payments to the UIVK above. After you connect to Testnet, the demo finds them in the last 40
+          blocks and in each new block. The scan stops while the page is hidden.
+        </p>
+        <p>
+          The demo then asks the Testnet server for the full transaction of each payment. The demo reads the memo.
+          Thus, the Testnet server learns which transactions the demo asks for, and can guess that they pay this key.
+        </p>
+        <p>
+          The demo calculates the txid of each transaction from the server. If the txid is not the txid of the payment, the
+          demo does not show the memo. The demo calculates the txid of version 5 and version 6 transactions.
+        </p>
+        <p id="scan-summary" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr><th scope="col">Block</th><th scope="col">Pool</th><th scope="col">Amount</th><th scope="col">Address</th><th scope="col">Transaction</th><th scope="col">Memo</th></tr>
+            </thead>
+            <tbody id="scan-payments"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 id="shop-keys">1. Read the keys of the demo shop</h2>
+      <p>Keep the first seed: 32 bytes of <code>07</code>.</p>
+      <p class="step-result">
+        <strong>Result:</strong> The demo shows the spending key, the UFVK and the UIVK. The UFVK starts with
+        <code>uviewtest1</code>, and the UIVK starts with <code>uivktest1</code>:
+      </p>
+      <pre><code>uivktest1745czdmpnt3rcjwhq2nukglffzfj5skt9r8zw6gvhtp62rnh4mpr9gey6pmgcdykxmx9d8qrvgnrvh90pzzcs90acla3ad6ew7q9ux8g4ujmz7mlhvzxveqhwwjlhengttjq4hecx4</code></pre>
+      <p>
+        The two lines for address 0 have the same address, <code>utest1qzf74qz7g56frx…</code>. The demo shows "The two addresses
+        are the same."
+      </p>
+
+      <h2 id="random">2. Make a random seed</h2>
+      <p>Select <strong>Make a random seed</strong>.</p>
+      <p class="step-result">
+        <strong>Result:</strong> Each key and the address are different. The two lines for address 0 still have the
+        same address.
+      </p>
+
+      <h2 id="one-byte">3. Add one byte to the seed</h2>
+      <p>Select <strong>Use the demo shop seed</strong>. Then add <code>07</code> to the end of the seed.</p>
+      <p class="step-result">
+        <strong>Result:</strong> The seed is 33 bytes. Each key and the address are different from the keys of step 1.
+        Thus, the account of a seed with one more byte is unrelated.
+      </p>
+
+      <h2 id="short-seed">4. Type a short seed</h2>
+      <p>Delete the last four characters of the seed. The seed is now 31 bytes.</p>
+      <p class="step-result">
+        <strong>Result:</strong> The demo shows "Error: The seed must be 32 to 252 bytes (64 to 504 hexadecimal
+        characters)." and no keys.
+      </p>
+
+      <h2 id="summary">Summary</h2>
+      <p>
+        You derived the keys of an account from a seed. The demo made the same address from the UIVK as from the
+        spending key. Thus, a server with the UIVK can make the addresses of the shop, and the seed stays in the wallet.
+      </p>
+      <p>
+        To see the payments to the UIVK, connect to Testnet: the demo lists them under
+        <a href="#payments">Testnet payments</a>. This tutorial did not check that list.
+      </p>
+      <a class="next-step" href="../reference/">
+        <span class="next-step-label">Next step: Reference</span>
+        <strong>Watch-only keys reference</strong>
+        <span>The key prefixes, the limits and the spec.</span>
+      </a>
+      <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/basics/watch-only-keys/tutorial/index.html">Change this page on GitHub</a></p>
+    </main>
+    <footer>
+      <p>
+        Applied Zcash is a community site. Anyone can propose a pattern. The
+        <a href="https://github.com/appliedzcash/appliedzcash.com">source</a> is on GitHub.
+      </p>
+      <p class="licenses">
+        Text: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE-CC0">CC0 1.0</a>. Code: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE">0BSD</a>. The demos include
+        crates under their own licenses: <a href="../../../wasm/notices.html">notices</a>.
+      </p>
+    </footer>
+  </body>
+</html>

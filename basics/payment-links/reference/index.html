@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="reference" />
+    <title>Payment links reference | Applied Zcash</title>
+    <meta name="description" content="The ZIP 321 URI format: address, amount, memo, label, message and indexed payments. The limits of amounts, memos, many payments, privacy and phishing." />
+    <link rel="canonical" href="https://appliedzcash.com/basics/payment-links/reference/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Applied Zcash" />
+    <meta property="og:title" content="Payment links reference: URI format and limits" />
+    <meta property="og:description" content="The ZIP 321 URI format: address, amount, memo, label, message and indexed payments. The limits of amounts, memos, many payments, privacy and phishing." />
+    <meta property="og:url" content="https://appliedzcash.com/basics/payment-links/reference/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://appliedzcash.com/images/og/payment-links-reference.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Payment links reference. Applied Zcash." />
+    <meta name="twitter:image:alt" content="Payment links reference. Applied Zcash." />
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Payment links reference", "description": "The ZIP 321 URI format: address, amount, memo, label, message and indexed payments. The limits of amounts, memos, many payments, privacy and phishing.", "url": "https://appliedzcash.com/basics/payment-links/reference/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/payment-links-reference.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Payment links", "item": "https://appliedzcash.com/basics/payment-links/"}, {"@type": "ListItem", "position": 3, "name": "Reference", "item": "https://appliedzcash.com/basics/payment-links/reference/"}]}</script>
+    <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <script type="module" src="../../../scripts/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="site-name" href="../../../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75" /><circle cx="15.25" cy="15.25" r="2.75" /></svg>Applied Zcash</a>
+      <nav><a href="../../../basics/">Basics</a> <a href="../../../patterns/">Patterns</a> <a href="../../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
+    </header>
+    <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../../">Basics</a> / <a href="../">Payment links</a> / <span aria-current="page">Reference</span>
+      </nav>
+      <nav class="topic-tabs" aria-label="Payment links pages">
+        <a href="../">Explanation</a>
+        <a href="../tutorial/">Tutorial</a>
+        <a href="../how-to/">How-to</a>
+        <a href="./" aria-current="page">Reference</a>
+      </nav>
+      <p class="kicker">Reference</p>
+      <h1>Payment links reference</h1>
+      <p class="lede">The format of a ZIP 321 payment link and its limits. For the reasons, read the <a href="../">explanation</a>.</p>
+
+      <h2 id="format">Format</h2>
+      <pre class="formula"><code>zcash:address?amount=ZEC&amp;memo=base64url&amp;label=text&amp;message=text</code></pre>
+      <dl class="terms">
+        <dt><code>address</code></dt>
+        <dd>The address of the recipient. Use a shielded address.</dd>
+        <dt><code>amount</code></dt>
+        <dd>The value in ZEC, with 8 decimal places or fewer. For example, <code>0.25</code>.</dd>
+        <dt><code>memo</code></dt>
+        <dd>The memo bytes in base64url, 512 bytes or fewer. Only a payment to a shielded address can have a memo.</dd>
+        <dt><code>label</code></dt>
+        <dd>A name for the recipient. The wallet shows it to the payer.</dd>
+        <dt><code>message</code></dt>
+        <dd>A note for the payer. The wallet shows it to the payer.</dd>
+      </dl>
+      <p>
+        The label and the message stay in the wallet of the payer. The memo is put on the chain, in the note ciphertext.
+        In the URI, the label and the message have percent escapes.
+      </p>
+
+      <h2 id="many-payments">Many payments</h2>
+      <p>
+        A request can contain more than one payment. The names of each added payment have an index, for example
+        <code>amount.1</code>.
+      </p>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>
+          <strong>Amounts.</strong> The amount is a request. Some wallets let the payer change it. The shop must compare
+          the value of the note with the order.
+        </li>
+        <li>
+          <strong>Memos.</strong> Some wallets change binary memos and control characters. Use one line of printable
+          ASCII.
+        </li>
+        <li>
+          <strong>Many payments.</strong> Some wallets refuse a request with a second payment or a zero amount. Other wallets pay the first payment only and show no error. See <a href="../../../patterns/batch-payouts/">Batch payouts</a> for wallet support.
+        </li>
+        <li>
+          <strong>Privacy.</strong> The URI is plain text. A person who sees the link or the QR code sees the address, the
+          amount and the memo.
+        </li>
+        <li>
+          <strong>Phishing.</strong> Anyone can make a link to a different address. Show links only on pages that you
+          control.
+        </li>
+      </ul>
+
+      <h2 id="spec">Spec</h2>
+      <ul>
+        <li><a href="https://zips.z.cash/zip-0321">ZIP 321</a>: the payment request URI.</li>
+        <li>The demo uses the <code>zip321</code> crate, compiled to WebAssembly.</li>
+      </ul>
+      <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/basics/payment-links/reference/index.html">Change this page on GitHub</a></p>
+    </main>
+    <footer>
+      <p>
+        Applied Zcash is a community site. Anyone can propose a pattern. The
+        <a href="https://github.com/appliedzcash/appliedzcash.com">source</a> is on GitHub.
+      </p>
+      <p class="licenses">
+        Text: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE-CC0">CC0 1.0</a>. Code: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE">0BSD</a>. The demos include
+        crates under their own licenses: <a href="../../../wasm/notices.html">notices</a>.
+      </p>
+    </footer>
+  </body>
+</html>

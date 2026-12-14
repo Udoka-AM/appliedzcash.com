@@ -43,10 +43,45 @@
         This site is for developers who look for <a href="basics/smart-contracts/">smart contracts on Zcash</a>. Each pattern is possible with the consensus
         rules of today. Each pattern page has a live demo.
       </p>
-      <p class="buttons">
-        <a class="button" href="basics/start-here/">Start with the basics</a>
-        <a class="button secondary" href="patterns/">See the patterns</a>
-        <a class="button secondary" href="plan/">Plan your app</a>
+      <nav aria-label="Pages by kind">
+      <ul class="doors">
+        <li>
+          <a href="tutorials/">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 18 10 7l4 7 2-3 4 7z" /><circle cx="17" cy="6" r="1.6" /></svg>
+            <strong>Learn</strong>
+            <span>Tutorials. Numbered steps with a demo in the browser, and a result at each step.</span>
+            <em>All tutorials</em>
+          </a>
+        </li>
+        <li>
+          <a href="how-to/">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="m8 12.5 3 3 5-6.5" /></svg>
+            <strong>Do a task</strong>
+            <span>How-to guides. The steps for one task, with a check at the end.</span>
+            <em>All how-to guides</em>
+          </a>
+        </li>
+        <li>
+          <a href="reference/">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 10h16M10 10v10" /></svg>
+            <strong>Look up</strong>
+            <span>Reference. Formats, costs, limits, specs, the glossary and the tools.</span>
+            <em>All reference pages</em>
+          </a>
+        </li>
+        <li>
+          <a href="explanation/">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 11v5" /><circle cx="12" cy="8" r="0.6" /></svg>
+            <strong>Understand</strong>
+            <span>Explanations. The problem, the mechanism and the trade-offs of each topic.</span>
+            <em>All explanations</em>
+          </a>
+        </li>
+      </ul>
+      </nav>
+      <p class="hero-sub">
+        New to Zcash? Do the first tutorial, <a href="basics/start-here/">Start here</a>. To plan an app with an AI
+        assistant, use <a href="plan/">Plan your app</a>.
       </p>
 
       <figure class="diagram hero-figure">
@@ -91,7 +126,7 @@
       <ul class="pattern-list">
         <li>
           <a href="basics/start-here/">Start here</a>
-          <p>A reading order for a new builder, from smart contracts to your first pattern.</p>
+          <p>The first tutorial: take a payment in a demo shop, from its keys to a paid order.</p>
         </li>
         <li>
           <a href="basics/smart-contracts/">Smart contracts on Zcash</a>
@@ -103,24 +138,28 @@
         </li>
         <li>
           <a href="basics/shop-payment/">Shop payments</a>
-          <p>Follow an order from a ZIP 321 request to an offline receipt simulation.</p>
+          <p>Follow an order from a ZIP 321 request to the receipt. The tutorial simulates the payment offline.</p>
+          <p class="more"><a href="basics/shop-payment/tutorial/">Tutorial</a> · <a href="basics/shop-payment/reference/">Reference</a></p>
         </li>
         <li>
           <a href="basics/payment-links/">Payment links</a>
           <p>Ask a wallet for a payment with a ZIP 321 URI and its QR code.</p>
+          <p class="more"><a href="basics/payment-links/tutorial/">Tutorial</a> · <a href="basics/payment-links/how-to/">How-to</a> · <a href="basics/payment-links/reference/">Reference</a></p>
         </li>
         <li>
           <a href="basics/address-per-customer/">Address per customer</a>
           <p>Make many addresses from one key. Each address is for one customer or one order.</p>
+          <p class="more"><a href="basics/address-per-customer/tutorial/">Tutorial</a> · <a href="basics/address-per-customer/reference/">Reference</a></p>
         </li>
         <li>
           <a href="basics/watch-only-keys/">Watch-only keys</a>
           <p>Give a server a viewing key. It sees the payments, and the spending key stays offline.</p>
+          <p class="more"><a href="basics/watch-only-keys/tutorial/">Tutorial</a> · <a href="basics/watch-only-keys/reference/">Reference</a></p>
         </li>
         <li>
           <a href="basics/transaction-ids/">Transaction IDs</a>
           <p>For a v5 or v6 transaction, the txid is a digest of the effecting data. A light client checks its inclusion with the headers and a Merkle path.</p>
-          <p class="more"><a href="basics/transaction-ids/how-to/">How to check your transaction parser before NU8</a></p>
+          <p class="more"><a href="basics/transaction-ids/tutorial/">Tutorial</a> · <a href="basics/transaction-ids/how-to/">How-to</a> · <a href="basics/transaction-ids/reference/">Reference</a></p>
         </li>
       </ul>
 
@@ -188,6 +227,7 @@
           <svg class="glyph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="8" height="12" rx="2.5" /><rect x="13.5" y="6" width="8" height="12" rx="2.5" class="faint" /><path d="M10.5 12h3" class="sl" /></svg>
           <a href="patterns/offline-signing/">Offline signing</a>
           <p>Build a transaction in one place and sign it in another. A PCZT contains the work that each role adds.</p>
+          <p class="more"><a href="patterns/offline-signing/tutorial/">Tutorial</a> · <a href="patterns/offline-signing/reference/">Reference</a></p>
         </li>
       </ul>
 
@@ -208,6 +248,7 @@
         <li>
           <a href="wishlist/presigned-transactions/">Presigned transactions</a>
           <p>Sign a transaction now. A wallet on a different device sends it later, also after a network upgrade. The design is a draft ZIP.</p>
+          <p class="more"><a href="wishlist/presigned-transactions/reference/">Reference</a></p>
         </li>
         <li>
           <a href="wishlist/spending-conditions/">Shielded spending conditions</a>
@@ -219,12 +260,34 @@
         </li>
       </ul>
 
+      <h2 id="reference">Reference</h2>
+      <p class="section-intro">
+        Facts to look up while you build. Many topics also have their own reference page. The list is on the
+        <a href="reference/">reference page</a>.
+      </p>
+      <ul class="pattern-list">
+        <li>
+          <a href="reference/glossary/">Glossary</a>
+          <p>The Zcash terms on this site, in one line or two each.</p>
+        </li>
+        <li>
+          <a href="reference/tools/">Developer tools</a>
+          <p>Nodes, a server wallet, a light client server, libraries and a Testnet faucet.</p>
+        </li>
+        <li>
+          <a href="reference/network-status/">Network status</a>
+          <p>The live pools, the network upgrades and the node software, with dates.</p>
+        </li>
+      </ul>
+
       <h2 id="contributors">Contributors</h2>
       <p class="section-intro">
         These people wrote or corrected the pages:
         <!-- contributors --><a href="https://github.com/aphelionz">Mark Henderson</a>, <a href="https://github.com/danielgorgonha">Daniel Gorgonha</a>, <a href="https://github.com/0xpierre-dev">0xPierre</a>, <a href="https://github.com/anukulpandey">Anukul Pandey</a>, <a href="https://github.com/drekal0">Drenla</a> and <a href="https://github.com/mitchuski">privacymage</a><!-- /contributors -->. The bound notes pattern is the work of
         <a href="https://github.com/craftsoldier">Julian (craftsoldier)</a>. The login pattern is the work of
-        <a href="https://zcash.me">ZcashMe</a> and Zechariah. To add or correct a pattern, read the
+        <a href="https://zcash.me">ZcashMe</a> and Zechariah.
+        <a href="https://github.com/AnmolBansalDEV">AnmolBansalDEV</a> wrote the threshold keys text about members that sign at different times.
+        <a href="https://github.com/Anirudh-712">Anirudh-712</a> checked the wallet code for the batch payouts table. To add or correct a pattern, read the
         <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/CONTRIBUTING.md">contribution guide</a>.
       </p>
     </main>

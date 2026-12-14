@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="reference" />
+    <title>Watch-only keys reference | Applied Zcash</title>
+    <meta name="description" content="The prefixes of Zcash unified viewing keys. The limits of a viewing key on a server and of the demo." />
+    <link rel="canonical" href="https://appliedzcash.com/basics/watch-only-keys/reference/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Applied Zcash" />
+    <meta property="og:title" content="Watch-only keys reference: prefixes, limits and spec" />
+    <meta property="og:description" content="The prefixes of Zcash unified viewing keys. The limits of a viewing key on a server and of the demo." />
+    <meta property="og:url" content="https://appliedzcash.com/basics/watch-only-keys/reference/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://appliedzcash.com/images/og/watch-only-keys-reference.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Watch-only keys reference. Applied Zcash." />
+    <meta name="twitter:image:alt" content="Watch-only keys reference. Applied Zcash." />
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Watch-only keys reference", "description": "The prefixes of Zcash unified viewing keys. The limits of a viewing key on a server and of the demo.", "url": "https://appliedzcash.com/basics/watch-only-keys/reference/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/watch-only-keys-reference.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Watch-only keys", "item": "https://appliedzcash.com/basics/watch-only-keys/"}, {"@type": "ListItem", "position": 3, "name": "Reference", "item": "https://appliedzcash.com/basics/watch-only-keys/reference/"}]}</script>
+    <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <script type="module" src="../../../scripts/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="site-name" href="../../../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75" /><circle cx="15.25" cy="15.25" r="2.75" /></svg>Applied Zcash</a>
+      <nav><a href="../../../basics/">Basics</a> <a href="../../../patterns/">Patterns</a> <a href="../../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
+    </header>
+    <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../../">Basics</a> / <a href="../">Watch-only keys</a> / <span aria-current="page">Reference</span>
+      </nav>
+      <nav class="topic-tabs" aria-label="Watch-only keys pages">
+        <a href="../">Explanation</a>
+        <a href="../tutorial/">Tutorial</a>
+        <a href="./" aria-current="page">Reference</a>
+      </nav>
+      <p class="kicker">Reference</p>
+      <h1>Watch-only keys reference</h1>
+      <p class="lede">The prefixes of the viewing keys and the limits of a viewing key on a server. For the reasons, read the <a href="../">explanation</a>.</p>
+
+      <h2 id="prefixes">Prefixes</h2>
+      <div class="table-wrap">
+        <table class="cost-table">
+          <thead>
+            <tr><th scope="col">Key</th><th scope="col">Mainnet</th><th scope="col">Testnet</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Unified full viewing key (UFVK)</th><td><code>uview1</code></td><td><code>uviewtest1</code></td></tr>
+            <tr><th scope="row">Unified incoming viewing key (UIVK)</th><td><code>uivk1</code></td><td><code>uivktest1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The OVK is in the UFVK: a wallet makes the OVK from the Sapling or Orchard part of the UFVK.</p>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>
+          <strong>All or nothing.</strong> The holder of a viewing key sees all the past and future payments of the account. To show
+          one payment only, disclose the note of that payment. For an Orchard-protocol note, give the transaction ID, the bundle,
+          the action index and the receiver of the note. Also give the ephemeral secret key <code>esk</code>. The wallet of the sender gets <code>esk</code> with its outgoing viewing key, unless it sent the payment without one.
+          The wallet of the recipient calculates <code>esk</code> from <code>rseed</code> and ρ
+          (<a href="https://zips.z.cash/zip-0212">ZIP 212</a>, <a href="https://zips.z.cash/zip-2005">ZIP 2005</a>).
+          A verifier decrypts the note with <code>esk</code> and the receiver of the note, then calculates <code>cmx</code> again.
+          See <a href="../../../patterns/wallet-native-orders/#record-and-disclosure">Record and disclosure</a> in Wallet-native orders.
+          The verifier sees the receiver, the amount and the memo, and no proof of the sender.
+          For a Sapling output, <a href="https://zips.z.cash/zip-0311">ZIP 311</a> (draft) has a payment disclosure.
+          With it, the sender also proves spend authority for an input.
+        </li>
+        <li>
+          <strong>Permanent access.</strong> A key that you give out stays valid. To stop new access, move the funds to a
+          new account. The old payments stay visible with the old key.
+        </li>
+        <li>
+          <strong>Balances.</strong> A server with the UIVK sees each note in. A server with the full viewing key also sees each spend. The full viewing key is necessary for a balance.
+        </li>
+        <li>
+          <strong>Spendable balance.</strong> A balance can contain notes that a wallet cannot spend yet. The recommendation of <a href="https://zips.z.cash/zip-0315">ZIP 315</a> (draft) is 10 confirmations for an untrusted note.
+          For a trusted note, such as a note from a transaction that the wallet made, the recommendation is 3. With 25-second blocks, 10 confirmations are about 4 minutes.
+          Three confirmations are about 75 seconds. Show the spendable balance next to the balance. Thus, a person sees which funds are spendable now.
+        </li>
+        <li>
+          <strong>Wallet birthday.</strong> A server with a viewing key should also keep the birthday height of the account.
+          The birthday height is the minimum block height that a wallet scans for the account.
+          A wallet can rebuild the account with a later birthday height, for example the current height.
+          Thus, the wallet misses notes that were sent to the account before that height. The balance is too low, and can be zero.
+          Each account in the wallet library <code>zcash_client_backend</code> has a birthday height
+          (<a href="https://docs.rs/zcash_client_backend/0.25.0/zcash_client_backend/data_api/struct.AccountBirthday.html">AccountBirthday</a>).
+          An optional birthday height in a viewing key is in <a href="https://zips.z.cash/zip-0316">ZIP 316</a> (revision 2, draft).
+          Without a birthday height in the viewing key, a wallet must ask for one or scan from a conservative default.
+          Keep the birthday height with the key in each backup.
+        </li>
+      </ul>
+
+      <h2 id="demo-limits">Limits of the demo</h2>
+      <ul>
+        <li>The seed is 32 to 252 bytes, in hexadecimal.</li>
+        <li>The demo derives account 0 on Testnet.</li>
+      </ul>
+
+      <h2 id="spec">Spec</h2>
+      <ul>
+        <li><a href="https://zips.z.cash/zip-0032">ZIP 32</a>: the derivation of the keys from the seed.</li>
+        <li><a href="https://zips.z.cash/zip-0316">ZIP 316</a>: unified viewing keys.</li>
+        <li>The demo uses the <code>orchard</code> and <code>zcash_address</code> crates, compiled to WebAssembly.</li>
+      </ul>
+      <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/basics/watch-only-keys/reference/index.html">Change this page on GitHub</a></p>
+    </main>
+    <footer>
+      <p>
+        Applied Zcash is a community site. Anyone can propose a pattern. The
+        <a href="https://github.com/appliedzcash/appliedzcash.com">source</a> is on GitHub.
+      </p>
+      <p class="licenses">
+        Text: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE-CC0">CC0 1.0</a>. Code: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE">0BSD</a>. The demos include
+        crates under their own licenses: <a href="../../../wasm/notices.html">notices</a>.
+      </p>
+    </footer>
+  </body>
+</html>

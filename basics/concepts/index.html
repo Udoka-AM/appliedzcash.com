@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="explanation" />
     <title>Zcash concepts for app developers | Applied Zcash</title>
     <meta name="description" content="The parts of a shielded Zcash payment: notes, pools, actions, memos, keys, addresses and trial decryption. The demos encode a memo and build a unified address from its receivers." />
     <link rel="canonical" href="https://appliedzcash.com/basics/concepts/" />
@@ -22,6 +23,7 @@
     <link rel="icon" href="../../images/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Concepts", "description": "The parts of a shielded Zcash payment: notes, pools, actions, memos, keys, addresses and trial decryption. The demos encode a memo and build a unified address from its receivers.", "url": "https://appliedzcash.com/basics/concepts/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/concepts.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Concepts", "item": "https://appliedzcash.com/basics/concepts/"}]}</script>
     <link rel="preload" href="../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles/main.css" />
     <script type="module" src="../../scripts/site.js"></script>
@@ -35,11 +37,15 @@
       <nav><a href="../../basics/">Basics</a> <a href="../../patterns/">Patterns</a> <a href="../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
     </header>
     <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../">Basics</a> / <span aria-current="page">Concepts</span>
+      </nav>
       <p class="kicker">Basic</p>
       <h1>Concepts</h1>
       <p class="lede">
         A shielded payment has a small set of parts: notes, actions, memos, keys and addresses.
       </p>
+      <p>For a short definition of each term, see the <a href="../../reference/glossary/">glossary</a>.</p>
 
       <h2 id="notes">Notes</h2>
       <p>
@@ -308,6 +314,11 @@
         <dl class="values" id="address-values"></dl>
 
       </div>
+      <a class="next-step" href="../../reference/glossary/">
+        <span class="next-step-label">Next step: Reference</span>
+        <strong>Glossary</strong>
+        <span>The Zcash terms on this site, in one line or two each.</span>
+      </a>
       <nav class="pager" aria-label="Pages">
         <a class="prev" href="../../basics/smart-contracts/"><span>Previous</span>Smart contracts on Zcash</a>
         <a class="next" href="../../basics/payment-links/"><span>Next</span>Payment links</a>
