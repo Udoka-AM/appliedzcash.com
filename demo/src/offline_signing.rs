@@ -919,6 +919,7 @@ mod tests {
 
     /// The five stages of one pool. Without the `prove` feature, stage 4 is the committed file.
     fn example_chain(ironwood: bool) -> [Vec<u8>; 5] {
+        #[cfg(not(feature = "prove"))]
         let pool = if ironwood { "ironwood" } else { "orchard" };
         let [created, finalized, updated] = example_stages(ironwood);
         #[cfg(feature = "prove")]
@@ -926,7 +927,6 @@ mod tests {
         #[cfg(not(feature = "prove"))]
         let proved = committed(&format!("{pool}-4-prover")).to_vec();
         let signed = example_signed(ironwood, &proved);
-        let _ = pool;
         [created, finalized, updated, proved, signed]
     }
 
@@ -963,6 +963,10 @@ mod tests {
     #[test]
     fn the_prover_stage_adds_only_the_proof() {
         use pczt::roles::redactor::Redactor;
+        // The committed stage 4 is out of date while the files are made again.
+        if std::env::var_os("UPDATE_PCZT_EXAMPLES").is_some() {
+            return;
+        }
         for (pool, ironwood) in [("orchard", false), ("ironwood", true)] {
             let [_, _, updated] = example_stages(ironwood);
             let proved = pczt::parse(committed(&format!("{pool}-4-prover"))).unwrap();
